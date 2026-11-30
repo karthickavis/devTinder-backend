@@ -22,6 +22,14 @@ const validateLoginData=(req)=>{
     }
 }
 
+const validateEditData=(req)=>{
+    const validEditField=["firstName","lastName","gender","age","about","skills","photoUrl"];
+
+    const validEdit=Object.keys(req.body).every(item=>validEditField.includes(item));
+
+    return validEdit;
+}
+
 module.exports={
-    validateSignupData,validateLoginData
+    validateSignupData,validateLoginData,validateEditData
 }

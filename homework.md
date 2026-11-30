@@ -26,5 +26,11 @@
 - install json webtoken
 - in login api,after email and password validation, create a jwt token and send it to user 
 - read the cookie inside your profile api and find the logged in user.
-
+- userauth middleware
+- add the userauth middleware in profile api and new connetion request api
+- set the expiry of jwt token and cookie to 7 days
+- create a router and split the routes according to the list
+- create logout api 
+- create a patch profile/edit api and test
+- creata a patch profile/password => forget password
 
