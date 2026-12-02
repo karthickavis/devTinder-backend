@@ -34,3 +34,12 @@
 - create a patch profile/edit api and test
 - creata a patch profile/password => forget password
 
+- read more about indexes
+- why do we need indexes?
+- what happen when we create a indexes for all fields
+- create a connection request schema and validate
+- create a connectionrequest api and validation on edge case
+- schema.pre function.
+- $or, $and,$not,$nor read more about it on mongodb.
+
+
