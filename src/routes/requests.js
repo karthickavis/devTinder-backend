@@ -24,8 +24,6 @@ requestsRouter.post("/request/send/:status/:userid",userAuth,async(req,res)=>{
                 }
             ]
         });
-
-
          const validStatus=["ignored","interested"];
 
          if(!validStatus.includes(status)){
@@ -46,12 +44,51 @@ requestsRouter.post("/request/send/:status/:userid",userAuth,async(req,res)=>{
             status,
         })
 
-        await request.save();
-        res.status(200).json({message:`${req.user.firstName} is ${status} the ${toUser.firstName}`})
+        const data = await request.save();
+        res.status(200).json({message:`${req.user.firstName} is ${status} the ${toUser.firstName}`,data})
       
        
     }catch(err){
           res.status(400).send("something went wrong " + err.message)
     }
 })
+
+requestsRouter.post("/request/review/:status/:requestId", userAuth, async (req, res) => {
+    try {
+        const loggedInUser = req.user;
+        const { status, requestId } = req.params;
+
+        const allowedStatus = ["accepted", "rejected"];
+
+        if (!allowedStatus.includes(status)) {
+            return res.status(400).json({
+                message: "status type not valid"
+            });
+        }
+
+        const connectionRequest = await ConnectionRequestModel.findOne({
+            _id: requestId,
+            toUserId: loggedInUser._id,
+            status: "interested"
+        });
+
+        if (!connectionRequest) {
+            return res.status(404).json({
+                message: "connection request not found"
+            });
+        }
+
+        connectionRequest.status = status;
+
+        const data = await connectionRequest.save();
+
+        res.status(200).json({
+            message: `connection ${status} successful`,
+            data
+        });
+
+    } catch (err) {
+        res.status(500).send("Something went wrong: " + err.message);
+    }
+});
 module.exports=requestsRouter
