@@ -42,5 +42,7 @@
 - schema.pre function.
 - $or, $and,$not,$nor read more about it on mongodb.
 - create a review request api and validate the data .
-
+- create a request pending api and check the flow 
+- read  about ref and populate 
+- create a get api user connection.
 
