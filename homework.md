@@ -45,4 +45,8 @@
 - create a request pending api and check the flow 
 - read  about ref and populate 
 - create a get api user connection.
+- logic for get/feed api.
+- explore $nin and $ne and other query opeartor.
+- pagination
+
 
