@@ -39,7 +39,7 @@ authRouter.post("/login",async(req,res)=>{
         if(isvalidpassword){
             const token=await jwt.sign({_id:user._id},"devTinder@123",{expiresIn:"8h"})
             res.cookie("token",token,{expires:new Date(Date.now() + 8 * 60 * 60 *1000)})
-            res.status(200).send("login successfull")
+            res.status(200).json({message:"login successfull",data:user})
         }else{
             throw new Error("invalid credentials")
         }

@@ -71,7 +71,7 @@ userRouter.get("/user/feed",userAuth,async(req,res)=>{
         hideUserFromFeed.add(item.fromUserId.toString())
         hideUserFromFeed.add(item.toUserId.toString())
       });
-
+    
       const user=await User.find({
         $and:[
             {_id:{$nin:Array.from(hideUserFromFeed)}},
